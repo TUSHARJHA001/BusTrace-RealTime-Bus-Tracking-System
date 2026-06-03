@@ -1,0 +1,114 @@
+# =========================
+# Dependencies
+# =========================
+node_modules/
+**/node_modules/
+
+.pnp
+.pnp.js
+
+# =========================
+# Build Output
+# =========================
+dist/
+build/
+coverage/
+
+**/dist/
+**/build/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+bustrace-backend/.env
+bustrace-frontend/.env
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================
+# Runtime Files
+# =========================
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =========================
+# Operating System
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+
+*.swp
+*.swo
+
+# =========================
+# Cache
+# =========================
+.eslintcache
+*.tsbuildinfo
+
+.cache/
+.parcel-cache/
+
+.vite/
+.vite-cache/
+
+# =========================
+# Testing
+# =========================
+coverage/
+.nyc_output/
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+*.tmp
+
+# =========================
+# Local Database Files
+# =========================
+*.sqlite
+*.sqlite3
+*.db
+
+# =========================
+# Uploads
+# =========================
+uploads/
+public/uploads/
+
+# =========================
+# Optional
+# =========================
+*.bak
+*.old

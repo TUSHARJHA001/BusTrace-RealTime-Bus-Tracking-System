@@ -1,0 +1,21 @@
+{
+  "name": "bustrace",
+  "version": "2.0.0",
+  "description": "BusTrace monorepo — real-time bus tracking platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix bustrace-backend && npm install --prefix bustrace-frontend",
+    "dev:backend": "npm run dev --prefix bustrace-backend",
+    "dev:frontend": "npm run dev --prefix bustrace-frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "seed": "npm run seed --prefix bustrace-backend",
+    "build:frontend": "npm run build --prefix bustrace-frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

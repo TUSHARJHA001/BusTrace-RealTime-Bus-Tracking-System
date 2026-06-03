@@ -1,0 +1,136 @@
+FOLDER STRUCTURE REPORT
+Root: D:\TUSHARJHA\WEBDevlpment\BusTrace
+================================================================================
+
+📁 BusTrace/
+├── 📁 bustrace-backend/
+│   ├── 📁 config/
+│   │   └── 📜 db.js  [JS]  (755 B)
+│   ├── 📁 controllers/
+│   │   ├── 📜 authController.js  [JS]  (5.0 KB)
+│   │   ├── 📜 busController.js  [JS]  (4.3 KB)
+│   │   ├── 📜 reviewController.js  [JS]  (2.0 KB)
+│   │   └── 📜 routeController.js  [JS]  (2.9 KB)
+│   ├── 📁 data/
+│   │   ├── ⚙️ buses.json  [JSON]  (1.3 KB)
+│   │   ├── 📜 demoData.js  [JS]  (20.2 KB)
+│   │   └── ⚙️ stops.json  [JSON]  (1.6 KB)
+│   ├── 📁 middleware/
+│   │   ├── 📜 authMiddleware.js  [JS]  (441 B)
+│   │   └── 📜 errorHandler.js  [JS]  (451 B)
+│   ├── 📁 models/
+│   │   ├── 📜 Bus.js  [JS]  (1.3 KB)
+│   │   ├── 📜 Review.js  [JS]  (782 B)
+│   │   ├── 📜 Stop.js  [JS]  (564 B)
+│   │   └── 📜 User.js  [JS]  (472 B)
+│   ├── 📁 node_modules/  [IGNORED]
+│   ├── 📁 public/
+│   ├── 📁 routes/
+│   │   ├── 📜 authRoutes.js  [JS]  (354 B)
+│   │   ├── 📜 busRoutes.js  [JS]  (455 B)
+│   │   ├── 📜 reviewRoutes.js  [JS]  (238 B)
+│   │   └── 📜 routeRoutes.js  [JS]  (274 B)
+│   ├── 📁 services/
+│   │   ├── 📜 etaService.js  [JS]  (1.3 KB)
+│   │   ├── 📜 fareService.js  [JS]  (1.5 KB)
+│   │   ├── 📜 otpService.js  [JS]  (4.8 KB)
+│   │   └── 📜 routeService.js  [JS]  (4.5 KB)
+│   ├── 📁 sockets/
+│   │   └── 📜 busSocket.js  [JS]  (5.5 KB)
+│   ├── 📁 utils/
+│   │   ├── 📜 asyncHandler.js  [JS]  (394 B)
+│   │   ├── 📜 distance.js  [JS]  (1.4 KB)
+│   │   └── 📜 validators.js  [JS]  (555 B)
+│   ├── ⚙️ nodemon.json  [JSON]  (204 B)
+│   ├── 🔒 package-lock.json  [JSON]  (65.8 KB)
+│   ├── 📦 package.json  [JSON]  (735 B)
+│   ├── 📜 seed.js  [JS]  (1.2 KB)
+│   └── 📜 server.js  [JS]  (5.4 KB)
+├── 📁 bustrace-frontend/
+│   ├── 📁 node_modules/  [IGNORED]
+│   ├── 📁 src/
+│   │   ├── 📁 assets/
+│   │   ├── 📁 components/
+│   │   │   ├── 📁 auth/
+│   │   │   │   ├── 📜 LoginModal.jsx  [JSX]  (2.9 KB)
+│   │   │   │   ├── 📜 OtpStep.jsx  [JSX]  (2.2 KB)
+│   │   │   │   └── 📜 PhoneStep.jsx  [JSX]  (1.1 KB)
+│   │   │   ├── 📁 bus/
+│   │   │   │   ├── 📜 BusCard.jsx  [JSX]  (3.8 KB)
+│   │   │   │   └── 📜 BusDetailModal.jsx  [JSX]  (4.1 KB)
+│   │   │   ├── 📁 layout/
+│   │   │   │   └── 📜 Navbar.jsx  [JSX]  (5.4 KB)
+│   │   │   ├── 📁 map/
+│   │   │   │   ├── 📜 LiveBadge.jsx  [JSX]  (414 B)
+│   │   │   │   ├── 📜 MapContainer.jsx  [JSX]  (1.9 KB)
+│   │   │   │   └── 📜 MapView.jsx  [JSX]  (180 B)
+│   │   │   ├── 📁 review/
+│   │   │   │   ├── 📜 ReviewModal.jsx  [JSX]  (5.3 KB)
+│   │   │   │   └── 📜 ReviewsList.jsx  [JSX]  (2.9 KB)
+│   │   │   ├── 📁 route/
+│   │   │   │   ├── 📜 ResultsList.jsx  [JSX]  (1.7 KB)
+│   │   │   │   ├── 📜 RouteSearchForm.jsx  [JSX]  (3.5 KB)
+│   │   │   │   └── 📜 StopAutocomplete.jsx  [JSX]  (3.1 KB)
+│   │   │   └── 📁 ui/
+│   │   │       ├── 📜 Badge.jsx  [JSX]  (820 B)
+│   │   │       ├── 📜 Button.jsx  [JSX]  (1.3 KB)
+│   │   │       ├── 📜 Card.jsx  [JSX]  (642 B)
+│   │   │       ├── 📜 EmptyState.jsx  [JSX]  (708 B)
+│   │   │       ├── 📜 ErrorState.jsx  [JSX]  (734 B)
+│   │   │       ├── 📜 Input.jsx  [JSX]  (753 B)
+│   │   │       ├── 📜 Skeleton.jsx  [JSX]  (1002 B)
+│   │   │       └── 📜 StatsRow.jsx  [JSX]  (956 B)
+│   │   ├── 📁 constants/
+│   │   │   └── 📜 index.js  [JS]  (1.5 KB)
+│   │   ├── 📁 hooks/
+│   │   │   ├── 📜 useMap.js  [JS]  (5.2 KB)
+│   │   │   ├── 📜 useOtpFlow.js  [JS]  (3.1 KB)
+│   │   │   └── 📜 useSocket.js  [JS]  (1.2 KB)
+│   │   ├── 📁 layouts/
+│   │   │   └── 📜 MainLayout.jsx  [JSX]  (856 B)
+│   │   ├── 📁 pages/
+│   │   │   ├── 📁 BusTracking/
+│   │   │   │   └── 📜 BusTracking.jsx  [JSX]  (8.0 KB)
+│   │   │   ├── 📁 Home/
+│   │   │   │   └── 📜 Home.jsx  [JSX]  (5.3 KB)
+│   │   │   ├── 📁 Reviews/
+│   │   │   │   └── 📜 Reviews.jsx  [JSX]  (4.4 KB)
+│   │   │   └── 📁 RouteSearch/
+│   │   │       └── 📜 RouteSearch.jsx  [JSX]  (4.1 KB)
+│   │   ├── 📁 routes/
+│   │   │   └── 📜 AppRoutes.jsx  [JSX]  (675 B)
+│   │   ├── 📁 services/
+│   │   │   ├── 📜 api.js  [JS]  (559 B)
+│   │   │   ├── 📜 authService.js  [JS]  (353 B)
+│   │   │   ├── 📜 busService.js  [JS]  (342 B)
+│   │   │   ├── 📜 reviewService.js  [JS]  (256 B)
+│   │   │   └── 📜 routeService.js  [JS]  (297 B)
+│   │   ├── 📁 store/
+│   │   │   ├── 📜 authStore.js  [JS]  (463 B)
+│   │   │   ├── 📜 busStore.js  [JS]  (952 B)
+│   │   │   └── 📜 themeStore.js  [JS]  (294 B)
+│   │   ├── 📁 styles/
+│   │   │   └── 🎨 index.css  [CSS]  (3.0 KB)
+│   │   ├── 📁 utils/
+│   │   │   └── 📜 helpers.js  [JS]  (1.7 KB)
+│   │   ├── 📜 App.jsx  [JSX]  (579 B)
+│   │   └── 📜 main.jsx  [JSX]  (685 B)
+│   ├── 🌐 index.html  [HTML]  (704 B)
+│   ├── 🔒 package-lock.json  [JSON]  (114.7 KB)
+│   ├── 📦 package.json  [JSON]  (801 B)
+│   ├── 📜 postcss.config.js  [JS]  (80 B)
+│   ├── 📜 tailwind.config.js  [JS]  (1.4 KB)
+│   └── 📜 vite.config.js  [JS]  (505 B)
+├── 📁 node_modules/  [IGNORED]
+├── 📝 API_DOCUMENTATION.md  [MD]  (8.7 KB)
+├── 📝 ARCHITECTURE.md  [MD]  (5.9 KB)
+├── 📝 DATABASE_SCHEMA.md  [MD]  (5.4 KB)
+├── 📝 INSTALLATION.md  [MD]  (5.0 KB)
+├── 🔒 package-lock.json  [JSON]  (10.9 KB)
+├── 📦 package.json  [JSON]  (698 B)
+├── 📄 PROJECT_STRUCTURE.txt  [TXT]  (10.3 KB)
+├── 📖 README.md  [MD]  (8.7 KB)
+└── 📝 REQUIREMENTS.md  [MD]  (5.1 KB)
+
+────────────────────────────────────────────────────────────────────────────────
+Summary: 35 dirs, 90 files, 404.2 KB total

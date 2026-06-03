@@ -1,0 +1,29 @@
+{
+  "name": "bustrace-backend",
+  "version": "2.0.0",
+  "description": "BusTrace real-time bus tracking backend — Node.js + Express + MongoDB + Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "express-session": "^1.18.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.23.1",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["bus","tracking","real-time","express","mongodb","socket.io","nodejs"],
+  "license": "MIT"
+}

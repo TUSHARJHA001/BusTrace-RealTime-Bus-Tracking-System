@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #090c10;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 209, 102, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 209, 102, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .glass {
+    background: rgba(14, 17, 23, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 209, 102, 0.12);
+  }
+
+  .glass-light {
+    background: rgba(21, 27, 36, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .dot-green {
+    background: #2bef88;
+    box-shadow: 0 0 8px #2bef88;
+  }
+
+  .dot-yellow {
+    background: #fbbf24;
+    box-shadow: 0 0 8px #fbbf24;
+  }
+
+  .dot-red {
+    background: #f87171;
+    box-shadow: 0 0 8px #f87171;
+  }
+
+  .star-filled {
+    color: #fbbf24;
+  }
+
+  .star-empty {
+    color: #374151;
+  }
+}
+
+/* Mapbox overrides */
+.mapboxgl-ctrl-group {
+  background: #1c2534 !important;
+  border: 1px solid #253045 !important;
+}
+.mapboxgl-ctrl-group button {
+  background-color: #1c2534 !important;
+  color: #eee !important;
+}
+.mapboxgl-ctrl-group button:hover {
+  background-color: #253045 !important;
+}
+.mapboxgl-ctrl-attrib {
+  background: rgba(14, 17, 23, 0.7) !important;
+}
+.mapboxgl-popup-content {
+  background: #151b24 !important;
+  color: #eee !important;
+  border: 1px solid rgba(0, 209, 102, 0.2);
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+}
+
+/* Custom markers */
+.bus-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px solid rgba(0, 209, 102, 0.6);
+  background: #151b24;
+  box-shadow: 0 0 12px rgba(0, 209, 102, 0.4);
+  transition: transform 0.3s ease;
+}
+.bus-marker:hover {
+  transform: scale(1.2);
+}
+.bus-marker.crowd-yellow {
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+}
+.bus-marker.crowd-red {
+  border-color: rgba(248, 113, 113, 0.6);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.4);
+}
+.stop-marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00d166;
+  border: 2px solid #090c10;
+  box-shadow: 0 0 6px rgba(0, 209, 102, 0.6);
+}
+
+/* Skeleton */
+.skeleton {
+  animation: skeleton-loading 1.5s ease-in-out infinite alternate;
+  background: linear-gradient(90deg, #1c2534 0%, #253045 50%, #1c2534 100%);
+  background-size: 200% 100%;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 0% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0e1117; }
+::-webkit-scrollbar-thumb { background: #253045; border-radius: 2px; }
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #00d166 !important;
+  box-shadow: 0 0 0 2px rgba(0, 209, 102, 0.15);
+}

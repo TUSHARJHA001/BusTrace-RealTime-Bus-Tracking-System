@@ -1,0 +1,167 @@
+BusTrace — Complete Project Structure
+================================================================================
+
+bustrace/                              ← Monorepo root
+│
+├── README.md                          ← Project overview, quick start, API summary
+├── ARCHITECTURE.md                    ← System design, data flow diagrams, decisions
+├── REQUIREMENTS.md                    ← Functional + non-functional requirements
+├── INSTALLATION.md                    ← Step-by-step setup and troubleshooting
+├── API_DOCUMENTATION.md               ← Full REST + Socket.IO reference
+├── DATABASE_SCHEMA.md                 ← Mongoose schemas, field descriptions, indexes
+├── PROJECT_STRUCTURE.txt              ← This file
+│
+├── bustrace-backend/                  ← Node.js + Express + MongoDB + Socket.IO
+│   │
+│   ├── server.js                      ← Application entry point; wires all layers
+│   ├── seed.js                        ← Populates MongoDB with demo data
+│   ├── package.json                   ← Dependencies, npm scripts (start/dev/seed)
+│   ├── .env.example                   ← Environment variable template
+│   │
+│   ├── config/
+│   │   └── db.js                      ← Mongoose connection with error handling
+│   │
+│   ├── controllers/                   ← Route handler logic (thin; delegates to services)
+│   │   ├── authController.js          ← sendOTP, verifyOTP, logout, getMe
+│   │   ├── busController.js           ← getAllBuses, getBus, createBus, updateLocation
+│   │   ├── routeController.js         ← searchRoutes, getAllStops
+│   │   └── reviewController.js        ← createReview, getReviews
+│   │
+│   ├── routes/                        ← Express router definitions
+│   │   ├── authRoutes.js              ← /api/auth/*
+│   │   ├── busRoutes.js               ← /api/buses/*
+│   │   ├── routeRoutes.js             ← /api/routes/*
+│   │   └── reviewRoutes.js            ← /api/reviews/*
+│   │
+│   ├── models/                        ← Mongoose schemas
+│   │   ├── Bus.js                     ← Bus schema with crowdLevel/occupancyPercent virtuals
+│   │   ├── Stop.js                    ← Stop schema with 2D geo index
+│   │   ├── User.js                    ← User schema (phone, role, isVerified)
+│   │   └── Review.js                  ← Review schema with tag enum validation
+│   │
+│   ├── services/                      ← Business logic layer
+│   │   ├── otpService.js              ← OTP generation (crypto.randomInt), verification, TTL
+│   │   ├── routeService.js            ← Haversine matching, route sequence algorithm
+│   │   ├── etaService.js              ← ETA calculation (distance / speed × buffer)
+│   │   └── fareService.js             ← Dynamic fare (base + per-km × peak × type)
+│   │
+│   ├── sockets/
+│   │   └── busSocket.js               ← Socket.IO /bus namespace; snapshot, update, offline
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js          ← requireAuth, requireAdmin session guards
+│   │   └── errorHandler.js            ← Global Express error handler; normalises JSON errors
+│   │
+│   ├── utils/
+│   │   ├── distance.js                ← haversineDistance(), findNearestStops()
+│   │   ├── validators.js              ← validatePhone(), validateCoords()
+│   │   └── asyncHandler.js            ← Wraps async controllers to auto-pass errors to next()
+│   │
+│   ├── data/
+│   │   ├── demoData.js                ← 80 stops, 20 buses, 12 routes, search results (in-memory)
+│   │   ├── buses.json                 ← 5 seed buses for npm run seed
+│   │   └── stops.json                 ← 12 seed stops for npm run seed
+│   │
+│   └── public/                        ← Static file serving (place React build here for prod)
+│
+└── bustrace-frontend/                 ← React 18 + Vite + Tailwind CSS
+    │
+    ├── index.html                     ← Root HTML; loads Mapbox CSS, Google Fonts
+    ├── vite.config.js                 ← Vite config; /api + /socket.io proxy to backend
+    ├── tailwind.config.js             ← Tailwind theme (brand/surface colours, keyframes)
+    ├── postcss.config.js              ← Autoprefixer
+    ├── package.json                   ← Dependencies, scripts (dev/build/preview)
+    ├── .env.example                   ← VITE_API_BASE_URL template
+    │
+    └── src/
+        │
+        ├── main.jsx                   ← ReactDOM.createRoot; BrowserRouter; Toaster
+        ├── App.jsx                    ← Theme effect; session check on mount; renders AppRoutes
+        │
+        ├── routes/
+        │   └── AppRoutes.jsx          ← React Router route definitions under MainLayout
+        │
+        ├── layouts/
+        │   └── MainLayout.jsx         ← Navbar + <Outlet> + LoginModal portal
+        │
+        ├── pages/
+        │   ├── Home/
+        │   │   └── Home.jsx           ← Hero, features list, map, stats, reviews widget
+        │   ├── RouteSearch/
+        │   │   └── RouteSearch.jsx    ← Search form, results list, bus detail modal, map
+        │   ├── BusTracking/
+        │   │   └── BusTracking.jsx    ← Live bus panel, filter bar, full-screen map
+        │   └── Reviews/
+        │       └── Reviews.jsx        ← Review search, list, quick-search chips
+        │
+        ├── components/
+        │   │
+        │   ├── layout/
+        │   │   └── Navbar.jsx         ← Sticky nav; links; auth buttons; mobile menu (Framer)
+        │   │
+        │   ├── auth/
+        │   │   ├── LoginModal.jsx     ← Modal shell; delegates to PhoneStep / OtpStep
+        │   │   ├── PhoneStep.jsx      ← Phone input + send OTP button
+        │   │   └── OtpStep.jsx        ← 6-digit OTP input + verify + resend cooldown
+        │   │
+        │   ├── map/
+        │   │   ├── MapContainer.jsx   ← Mapbox mount point; syncs liveBuses → markers
+        │   │   ├── MapView.jsx        ← Alternative map wrapper (used by Home)
+        │   │   └── LiveBadge.jsx      ← LIVE / OFFLINE badge overlay on map
+        │   │
+        │   ├── bus/
+        │   │   ├── BusCard.jsx        ← Result card; crowd bar; ETA; fare; Framer entrance
+        │   │   └── BusDetailModal.jsx ← Bus detail modal; stats grid; peak badge; actions
+        │   │
+        │   ├── route/
+        │   │   ├── RouteSearchForm.jsx ← From/To inputs; swap button; my-location button
+        │   │   ├── StopAutocomplete.jsx ← Fuzzy search dropdown with highlight; keyboard ready
+        │   │   └── ResultsList.jsx    ← Loading skeleton → results → empty/error states
+        │   │
+        │   ├── review/
+        │   │   ├── ReviewModal.jsx    ← Star rating; tag chips; comment textarea; submit
+        │   │   └── ReviewsList.jsx    ← Fetches reviews by busId/routeId; avg rating display
+        │   │
+        │   └── ui/                    ← Shared primitive components
+        │       ├── Button.jsx         ← primary/secondary/danger/ghost variants; loading spinner
+        │       ├── Input.jsx          ← Labelled input with error/hint messaging
+        │       ├── Badge.jsx          ← Colour-coded status badges
+        │       ├── Card.jsx           ← glass-light card with optional hover + animate props
+        │       ├── EmptyState.jsx     ← Icon + title + message + optional action button
+        │       ├── ErrorState.jsx     ← Red-bordered error with optional retry button
+        │       ├── Skeleton.jsx       ← Skeleton loader; BusCardSkeleton; ReviewSkeleton
+        │       └── StatsRow.jsx       ← 3-column stat display (active buses / stops / routes)
+        │
+        ├── hooks/
+        │   ├── useSocket.js           ← Socket.IO lifecycle; feeds busStore on events
+        │   ├── useMap.js              ← Mapbox init; flyTo; bus/stop markers; route line
+        │   └── useOtpFlow.js          ← OTP send/verify state machine; cooldown timer
+        │
+        ├── store/                     ← Zustand global state
+        │   ├── authStore.js           ← user, showLoginModal, checkSession()
+        │   ├── busStore.js            ← liveBuses map, stops, activeBusCount, search results
+        │   └── themeStore.js          ← theme ('dark'|'light'), toggleTheme(), localStorage sync
+        │
+        ├── services/                  ← Axios API service layer (no fetch calls in components)
+        │   ├── api.js                 ← Axios instance; baseURL; response error normaliser
+        │   ├── authService.js         ← sendOTP, verifyOTP, logout, getMe
+        │   ├── busService.js          ← getAllBuses, getBus, updateLocation
+        │   ├── routeService.js        ← searchRoutes, getAllStops
+        │   └── reviewService.js       ← getReviews, createReview
+        │
+        ├── constants/
+        │   └── index.js               ← CROWD_COLORS, BUS_TYPE_STYLES, REVIEW_TAGS, NAV_LINKS
+        │
+        ├── utils/
+        │   └── helpers.js             ← formatDate, buildStars, validatePhone, getCurrentPosition
+        │
+        ├── assets/                    ← Static assets (fonts, images) — empty in this version
+        │
+        └── styles/
+            └── index.css              ← Tailwind directives; glass/grid-bg utilities; Mapbox overrides
+
+================================================================================
+Total backend files  : 26
+Total frontend files : 45
+Total doc files      : 7
+================================================================================
